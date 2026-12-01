@@ -1,4 +1,4 @@
-FROM node:22-alpine AS base
+FROM node:25-alpine AS base
 # Prisma's query engine links against OpenSSL, which the bare node:22-alpine
 # image does not ship. Without it the engine cannot load and every query fails.
 RUN apk add --no-cache openssl \
@@ -56,7 +56,7 @@ RUN pnpm --filter @devcolab/collab-server build
 # Fresh image rather than `base`: pnpm/corepack are build tools, and npm is not
 # needed to run `node`. npm bundles its own copy of tar, which the scanner
 # flags as CRITICAL, so it is removed rather than shipped unused.
-FROM node:22-alpine AS runner
+FROM node:25-alpine AS runner
 RUN apk add --no-cache openssl \
   && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 ENV NODE_ENV=production
